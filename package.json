@@ -1,0 +1,1 @@
+{"description":"Lantern Cartographer: a seeded maze game you map by lantern light.","name":"lantern-cartographer","private":true,"scripts":{"hand-in":"node main.ts"},"type":"module"}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Cartographer — a seeded maze you map as you go</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%23f59e0b'/%3E%3Ccircle cx='50' cy='50' r='20' fill='%23fef3c7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div id="title-block">
+      <h1>🏮 Lantern Cartographer</h1>
+      <p id="subtitle">Map the maze by lantern light. Find the key, open the violet gate, reach the EXIT.</p>
+    </div>
+    <section id="hud" aria-label="Run status">
+      <div class="chip"><span class="chip-label">TIME</span><span class="chip-value" id="hud-time">0:00</span></div>
+      <div class="chip"><span class="chip-label">STEPS</span><span class="chip-value" id="hud-steps">0</span></div>
+      <div class="chip"><span class="chip-label">LEVEL</span><span class="chip-value" id="hud-level">1</span></div>
+      <div class="chip"><span class="chip-label">SEED</span><span class="chip-value" id="hud-seed">1207</span></div>
+      <div class="chip"><span class="chip-label">SCORE</span><span class="chip-value" id="hud-score">1000</span></div>
+      <div class="chip"><span class="chip-label">KEY</span><span class="chip-value" id="hud-key">—</span></div>
+      <div class="chip"><span class="chip-label">FLARES</span><span class="chip-value" id="hud-flares">3</span></div>
+    </section>
+  </header>
+
+  <section id="play-area">
+    <div id="stage">
+      <canvas id="maze-canvas" width="660" height="660"></canvas>
+      <div id="start-overlay" class="overlay">
+        <h2>🏮 Lantern Cartographer</h2>
+        <p>Your lantern reveals the maze as you walk, and the map on the right
+           fills in with every corridor you explore.</p>
+        <ul>
+          <li><strong>Hold WASD / arrow keys</strong> to walk</li>
+          <li><strong>Brass key</strong> opens the <strong>violet gate</strong> on the short way out</li>
+          <li><strong>F</strong> burns a flare and reveals more map</li>
+          <li><strong>Click</strong> a corridor to chalk an X on it</li>
+          <li><strong>Thorns</strong> in dead ends cost 5 seconds — wrong turns hurt</li>
+        </ul>
+        <button id="start-button" type="button">▶ Start mapping</button>
+      </div>
+      <div id="win-overlay" class="overlay hidden">
+        <h2>🗺️ You mapped the way out!</h2>
+        <p id="win-stars">★★★</p>
+        <p id="win-summary">Time 0:00 · Steps 0 · Score 0</p>
+        <p id="win-detail">Next maze: bigger, darker, thornier.</p>
+        <div class="overlay-buttons">
+          <button id="next-button" type="button">Next maze (N)</button>
+          <button id="again-button" type="button">Replay seed (R)</button>
+        </div>
+      </div>
+    </div>
+
+    <aside id="side-panel">
+      <h2 id="map-title">🗺️ MAP — FILLS AS YOU GO</h2>
+      <canvas id="minimap-canvas" width="340" height="340"></canvas>
+      <p id="map-share">Mapped 0%</p>
+      <p id="message">Find the brass key. The violet gate guards the short way out.</p>
+      <div id="legend">
+        <span><i class="swatch exit"></i>EXIT</span>
+        <span><i class="swatch key"></i>KEY</span>
+        <span><i class="swatch gate"></i>GATE</span>
+        <span><i class="swatch thorn"></i>THORNS −5s</span>
+        <span><i class="swatch player"></i>YOU</span>
+      </div>
+      <div id="tools">
+        <button id="flare-button" type="button">🔥 Flare (F)</button>
+        <button id="restart-button" type="button">↺ Restart (R)</button>
+        <button id="new-seed-button" type="button">🎲 New seed</button>
+      </div>
+      <p id="controls">Hold <strong>WASD / arrows</strong> to walk · <strong>F</strong> flare ·
+         <strong>click</strong> corridor = chalk X · <strong>R</strong> restart · <strong>N</strong> next maze</p>
+    </aside>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
